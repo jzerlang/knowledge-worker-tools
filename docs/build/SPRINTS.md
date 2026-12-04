@@ -1,0 +1,54 @@
+# Sprint ledger
+
+## Resume rule
+
+A new session reads this file first and continues from the first sprint not done.
+
+Note: the repo name is `knowledge-worker-tools` (Julie created it; the plan said `knowledge-worker-skills`).
+
+Note: sprints S3 to S7 and S10 to S15 belong to the site repo and are tracked there, not here.
+
+## Ledger
+
+| Sprint | Goal | Status | Next step |
+| --- | --- | --- | --- |
+| S1 | Foundations | done | None |
+| S2 | Copy red-team-a-draft skill byte for byte | done | Skill made self-contained at Julie's request (v0.1.3): method bundled, references rewritten, 6 tests pass. See docs/build/sprints/S02-report.md and the skill CHANGELOG |
+| S3 | Belongs to site repo | not started | None in this repo |
+| S4 | Belongs to site repo | not started | None in this repo |
+| S5 | Belongs to site repo | not started | None in this repo |
+| S6 | Belongs to site repo | not started | None in this repo |
+| S7 | Belongs to site repo | not started | None in this repo |
+| S8 | Voice note and Orwell skill | done | Voice note approved by Julie (docs/build/VOICE_NOTE.md, evidence in docs/build/voice-evidence.md). Orwell writing skill installed locally and kept out of the repo. Tell it: 'Use UK English. The style guide is docs/build/VOICE_NOTE.md' |
+| S9 | Root README and skill README | drafted | Root README and skill README written in Julie's voice. Julie decided on 25 Nov 2026: no issues and no contributions, and the contribution guide is deleted; all install steps listed as verified by her. Julie to review before S16. Series website link added when live; public visibility is Julie's step |
+| S10 | Belongs to site repo | not started | None in this repo |
+| S11 | Belongs to site repo | not started | None in this repo |
+| S12 | Belongs to site repo | not started | None in this repo |
+| S13 | Belongs to site repo | not started | None in this repo |
+| S14 | Belongs to site repo | not started | None in this repo |
+| S15 | Belongs to site repo | not started | None in this repo |
+| S16 | Final report | not started | Write the final report once S1 to S9 are done |
+| S17 | Public-facing restructure for a public launch | done | Five-lens review, root cut to five entries, install split into docs/install.md, preview image added, build scaffolding moved to docs/build/, skill docs de-jargonised to v0.1.4. Tests 6/6. See docs/build/sprints/S17-report.md. Julie to upload the preview image and set the About field |
+| S18 | Scrub the git history before going public | done | Squashed 15 commits into one clean commit, so the machine paths and the deleted contribution guide are no longer reachable. Force-pushed to origin/main. Backup bundle at /private/var/folders/.../kwtools-backup.bundle and the pre-scrub branch was deleted |
+
+## S17 goal
+
+Make the repo read well to a public visitor while keeping the skill itself byte-identical in behaviour. The public root should hold a README, a licence, a recommended list, a docs folder and the skill. Build scaffolding moves to `docs/build/`.
+
+Julie approved the restructure on 4 December 2026, after a five-lens review: first impression, clutter audit, public-launch risk, voice and style, and README structure.
+
+## S18 goal
+
+Scrub the git history so the machine paths and the deleted contribution guide are no longer reachable. Squashed all 15 commits into one clean commit, then force-pushed to `origin/main`.
+
+Julie chose the squash on 4 December 2026. A backup bundle was written first, to a temp folder outside the repository, and the pre-scrub branch was deleted afterwards.
+
+Verified after the push: the remote holds one commit, and a grep across every reachable blob finds no employer name, no machine paths, no contribution wording and no internal development vocabulary.
+
+
+## Decisions from Julie
+
+- Licence line (README and site): "MIT licence. Free to use and change. If it helps you, help someone else." The LICENSE file stays standard MIT.
+- The site links to this repo with a GitHub icon, so readers can read the skill before downloading. The repo is made public before release, by Julie, after the scrub check in S16. Nothing is made public before then.
+- S9 styling scope: README layout and badges, a social preview image, deferred: it will be made alongside the LinkedIn carousel (out of scope for this build), at 1280x640 and uploaded by Julie in repo settings, a pay-it-forward section, and a link back to the website once it has a URL.
+- Recommended list: short list in the README, full list in RECOMMENDED.md. Julie populates it over time. Seeded with Matt Pocock's skills only (25 Nov 2026).

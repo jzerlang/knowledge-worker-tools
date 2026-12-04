@@ -1,0 +1,10 @@
+# macOS folder metadata
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Local writing aid, not part of the skill
+.claude/skills/orwell-writing/
+.codex/skills/orwell-writing/

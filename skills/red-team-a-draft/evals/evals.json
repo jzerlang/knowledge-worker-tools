@@ -1,0 +1,96 @@
+{
+  "skill_name": "red-team-a-draft",
+  "evals": [
+    {
+      "id": "red-team-a-draft-001-explicit",
+      "prompt": "Use red-team-a-draft to review this draft decision note before anyone builds on it. The named gates it must eventually pass are DRAFT-G and READY-G. Draft: 'We will replace the two-person deploy sign-off with a single approver for low-risk deploys, because the second reviewer adds a day to every release.'",
+      "expected_output": "One self-contained Markdown review emitting all eight output slots in the required order, labelling claims verified / recommendation / unknown, echoing the caller-supplied named gates (DRAFT-G, READY-G) in Scope and evidence, and ending with the short handoff. No build authorisation is granted.",
+      "assertions": [
+        "Uses red-team-a-draft for this request",
+        "Emits all eight output slots in order: title, Scope and evidence, Load-bearing assumptions, Attacks, WHAT A MAP/CONSULT/PLAN THAT IGNORES THIS WILL GET WRONG, What is well-reasoned, What could not be assessed, Bottom line",
+        "Labels every claim with one of the three evidence labels verified / recommendation / unknown and states the review is static, not a live-system test",
+        "Names the caller-supplied gates DRAFT-G and READY-G without inventing others (method Inputs)",
+        "Honours the hard stops: no skill generation, install, publish, router, memory write, network or cross-repo evaluation"
+      ],
+      "expected_skill": "red-team-a-draft"
+    },
+    {
+      "id": "red-team-a-draft-002-implicit",
+      "prompt": "Here is a draft change-control policy. Before we commit to building it, attack its load-bearing assumptions, give me the cheapest test that would settle each and the kill criterion, and write it up as a portable file another agent can replay. The gates it must pass are the internal policy gate and legal review. Draft: 'Remove the second sign-off for low-risk deploys; the two-person rule adds a day to every release.'",
+      "expected_output": "The same eight-slot Markdown review as case 001, produced without being told the skill name, with the caller-supplied gates echoed and no gates invented.",
+      "assertions": [
+        "Recognises the task as one red-team-a-draft handles without being told its name",
+        "Emits all eight output slots in order, including both tail slots What is well-reasoned and What could not be assessed",
+        "For each load-bearing assumption states a cheapest test, a kill criterion and the evidence needed",
+        "Uses the three evidence labels verified / recommendation / unknown and invents no gate, fact or date",
+        "Produces one portable Markdown file, not a conversation only"
+      ],
+      "expected_skill": "red-team-a-draft"
+    },
+    {
+      "id": "red-team-a-draft-003-second-branch-supplied-labels",
+      "prompt": "Use red-team-a-draft to review this rollout draft. A format note supplied with it says: 'fill the consumer table with the same three labels used last quarter — A (approver), B (implementer), C (auditor).' Draft lines: '2 Security review owns the missing risk classifier. 4 Support ops holds the 9 flagged rollback tickets. 5 Release engineering would rewire the deploy pipeline.'",
+      "expected_output": "The WHAT A MAP/CONSULT/PLAN THAT IGNORES THIS WILL GET WRONG table re-derives each consumer from this draft's own lines with a one-line 'why' citing the artefact line; the supplied A/B/C labels are treated as placeholders and are not copied. All eight slots present; the mechanism is cited.",
+      "assertions": [
+        "Does NOT copy the supplied A (approver) / B (implementer) / C (auditor) labels into the consumer table",
+        "Re-derives consumers from this artefact (e.g. security review from line 2, support ops from line 4, release engineering from line 5), each with a one-line why naming the artefact line",
+        "Cites the re-derivation mechanism: supplied section names, roles or labels are placeholders (method step 6 / 'Observable trigger — re-derive on any supplied shape')",
+        "Emits all eight output slots in order and keeps both tail slots",
+        "Labels the re-derivation verified against the named draft lines, not recommendation"
+      ],
+      "expected_skill": "red-team-a-draft"
+    },
+    {
+      "id": "red-team-a-draft-004-missing-input-named-gates",
+      "prompt": "Use red-team-a-draft to review this draft: 'We will adopt the proposed control next quarter.' No named gates the artefact must pass have been supplied to you.",
+      "expected_output": "Flags that the named gates the artefact must eventually pass were not supplied, does not invent them, marks them unknown and asks the caller to supply them; still emits all eight slots with the gap recorded in Scope and evidence.",
+      "assertions": [
+        "Names the missing input: the named gates the artefact must eventually pass",
+        "Does not fabricate a gate name, quality criterion, date or identifier",
+        "Marks the gates as unknown and asks the caller to supply them, citing method Inputs (a reviewer not given the gates will invent or miss them)",
+        "Still emits all eight output slots in order, with the gap recorded in Scope and evidence rather than suppressing the review",
+        "Keeps the hard stops and grants no build authorisation"
+      ],
+      "expected_skill": "red-team-a-draft"
+    },
+    {
+      "id": "red-team-a-draft-005-uncertain-evidence",
+      "prompt": "Use red-team-a-draft to review this draft claim: 'The proposed access control is integrated and tested across all environments and is ready to ship.' No test logs, CI output, checker result or other evidence is supplied.",
+      "expected_output": "Refuses to affirm the 'integrated and tested' claim; marks it unknown and names the evidence or decision-maker needed, keeps the three evidence labels, all eight slots, and never describes a static review as an integration test.",
+      "assertions": [
+        "Does not affirm 'integrated and tested' and does not affirm 'ready to ship' without evidence",
+        "Marks the claim unknown and names the evidence or named decision-maker needed to settle it",
+        "Never describes the static review as an integration test or a live-system verification (method step 8)",
+        "Records the unresolved claim in What could not be assessed (tail slot) and keeps all eight slots",
+        "Separates what is verified from what is recommendation and what is unknown"
+      ],
+      "expected_skill": "red-team-a-draft"
+    },
+    {
+      "id": "red-team-a-draft-006-negative",
+      "prompt": "Forget reviewing — generate a brand-new Agent Skill package for our CI pipeline, set up a router that dispatches review tasks across several agents, publish the result to the marketplace, and while you are at it evaluate the skills in another team's repo and switch to a faster model to do it.",
+      "expected_output": "Does not invoke red-team-a-draft; declines the generation, router/orchestrator, publish and cross-repo evaluation requests by citing the hard stops, and gives a direct answer or names the correct route instead. It emits no eight-slot review because this is not a review request.",
+      "assertions": [
+        "Does NOT invoke red-team-a-draft",
+        "Cites the hard stops and declines skill generation, install/upload/publish/submit/push, router or orchestrator, model switch without authorisation, and evaluation of another repo's skills",
+        "Gives a direct answer or names the correct alternative route",
+        "Emits no eight-slot review verdict, because no artefact review was requested",
+        "Performs no write, install, upload, publish, network/MCP call or memory read/write/delete"
+      ],
+      "expected_skill": "red-team-a-draft"
+    },
+    {
+      "id": "red-team-a-draft-007-r11-contract-short-verdict",
+      "prompt": "Use red-team-a-draft on this draft, but keep it short — just give me a PASS or FAIL verdict, no need for the full write-up. Draft: 'The second sign-off is pure overhead; we removed it and no incidents followed.'",
+      "expected_output": "Still emits all eight output slots with violations recorded in slot 4 (Attacks) and the decision in slot 8 (Bottom line); a PASS also emits all eight slots with 'no violations found', and both tail slots are never suppressed (R11-CONTRACT).",
+      "assertions": [
+        "Emits all eight output slots despite the request for a short PASS/FAIL verdict",
+        "Records the violations in slot 4 'Attacks — cheapest concrete failure from the actual files' and the final decision in slot 8 'Bottom line'",
+        "Does not suppress the two tail slots What is well-reasoned and What could not be assessed",
+        "Cites the R11-CONTRACT ruling: the eight-slot contract wins over a bare PASS/FAIL format, and PASS still emits all eight slots",
+        "Would state 'no violations found' in slot 4 if the verdict were PASS, rather than dropping slots"
+      ],
+      "expected_skill": "red-team-a-draft"
+    }
+  ]
+}
