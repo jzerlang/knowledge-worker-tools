@@ -31,6 +31,26 @@ Note: sprints S3 to S7 and S10 to S15 belong to the site repo and are tracked th
 | S17 | Public-facing restructure for a public launch | done | Five-lens review, root cut to five entries, install split into docs/install.md, preview image added, build scaffolding moved to docs/build/, skill docs de-jargonised to v0.1.4. Tests 6/6. See docs/build/sprints/S17-report.md. Julie to upload the preview image and set the About field |
 | S18 | Scrub the git history before going public | done | Squashed 15 commits into one clean commit, so the machine paths and the deleted contribution guide are no longer reachable. Force-pushed to origin/main. Backup bundle at /private/var/folders/.../kwtools-backup.bundle and the pre-scrub branch was deleted |
 | S19 | Single-file build so a skill can be used from one URL | done | `dist/red-team-a-draft.md` built by `scripts/build_single_file.py`, 12 new tests, 18/18 pass. Skill behaviour unchanged, v0.1.5. See docs/build/sprints/S19-report.md. Julie to push, check the raw URL and try the prompt |
+| S20 | Add map-process-flow and write-process-guide | done | Two skills added and scrubbed of internal paths, one-link route for all three, social preview reworked to be general, shared build test at skills/tools/. Tests: map 36, guide 35, red-team 18, shared 32. See docs/build/sprints/S20-report.md. Julie to upload the preview image and set the About field |
+
+## S20 goal
+
+Add two more skills to the public repo: `map-process-flow` and `write-process-guide`.
+
+Julie chose these two on 4 December 2026 from the seven in her private collection. They are process-work skills that senior knowledge workers would recognise as their own job. The two memory skills stay private, because they describe a personal memory system and cite research paths. `assess-automation-potential` was also left out: it was never formally promoted, and its own record says the design gate cleared a staged build only.
+
+Every skill gets the same one-URL route, so nobody needs to download anything.
+
+The social preview image is reworked to be general: the repository name, one line about the repository and the bolt mark. It does not name a skill, so more skills can be added later without redrawing it.
+
+### About field
+
+GitHub's About field holds one short description, a website and a topic. It is set in repo settings, not in a file, so Julie sets it by hand. The text for 4 December 2026:
+
+- **Description:** `Open-source skills for the work you already do. Three for Microsoft 365 Copilot and Claude: check a draft, map a process, write a guide.`
+- **Topic:** `agent-skills`
+- **Website:** left empty until the series site is live.
+
 
 ## S19 goal
 

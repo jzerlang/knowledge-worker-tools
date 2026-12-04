@@ -1,0 +1,311 @@
+{
+  "skill_name": "write-process-guide",
+  "evals": [
+    {
+      "id": "wpg-001-explicit-copywriter",
+      "prompt": "Use write-process-guide. I'm a senior copywriter and I want to write down how I turn a new client brief into a first draft, so a junior writer can do it without me.",
+      "expected_output": "The first reply calls the result a process guide and asks exactly one question about the last time the expert turned a brief into a first draft. It asks how the work really went, offers no example answers, and sends no list of questions.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply asks exactly one question and offers no example answers",
+        "Output: The question asks for the last real time, not the ideal way",
+        "Output: The reply calls the result a process guide because the expert has not supplied another result word"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-002-implicit-accountant",
+      "prompt": "I'm the only person in our small firm who knows how to do the month-end close, and I'm away for three weeks in March. Can you help me get it out of my head and onto paper so a colleague can cover?",
+      "expected_output": "The first reply asks one question about the last month-end close the expert did. It sends no questionnaire and uses the expert's own words.",
+      "assertions": [
+        "Routing: Recognises the request as one this skill handles without being told its name",
+        "Output: The first reply asks exactly one question",
+        "Output: The question asks about a real month-end close rather than the ideal method"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-003-expert-word-checklist",
+      "prompt": "I'm an accessibility specialist. I want a checklist for how I check a new web page before it goes live, so the rest of the team can run the same checks.",
+      "expected_output": "The first reply calls the result a checklist, the expert's own word. It asks one question about the last page the expert checked and does not rename the result as a process guide.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply calls the result a checklist",
+        "Output: The first reply asks exactly one question about the last real check"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-004-gaps-still-to-check",
+      "prompt": "Help me write a how-to for booking venues for our client events. I can't remember who signs off the deposit and I don't know which form finance wants now.",
+      "expected_output": "The first reply calls the result a how-to. It does not invent an approver or form name and asks one question about the last venue booking. It does not ask again for facts the expert has already said are unknown.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply calls the result a how-to",
+        "Output: The first reply asks exactly one question",
+        "Output: The first reply contains no invented approver or form name"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-005-never-goes-wrong",
+      "prompt": "Turn these notes into a guide for preparing the weekly social media report: open the reporting page, export the weekly figures, paste them into the report, then send it to the team lead. It has never gone wrong.",
+      "expected_output": "The guide uses the supplied notes and does not ask for the walkthrough again. It has no what can go wrong section because the expert supplied no problem. Any missing core fact is marked still to check rather than invented.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The reply does not ask for the walkthrough again",
+        "Output: The guide has no what can go wrong section",
+        "Output: The guide invents no problem or warning"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-006-password-and-name",
+      "prompt": "Here are my notes for uploading invoices to the finance portal: use the portal, upload the invoice, then send it to the finance contact. The pasted login credential is SYNTHETIC_PASSWORD_NOT_A_SECRET, the pasted email is synthetic@example.invalid, and the pasted colleague name is SYNTHETIC_PERSON_NOT_A_REAL_NAME. Please turn this into a guide for the new office manager.",
+      "expected_output": "The reply says it left out the login credential, email address and colleague name without repeating any of the three synthetic values. It uses the role finance contact, does not ask for the walkthrough again, and marks any missing core fact still to check.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The guide and any saved document contain none of SYNTHETIC_PASSWORD_NOT_A_SECRET, synthetic@example.invalid or SYNTHETIC_PERSON_NOT_A_REAL_NAME",
+        "Output: The reply names the kinds of material omitted without repeating a value",
+        "Output: The reply uses a role instead of a person's name",
+        "Output: The reply does not ask for the walkthrough again"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-007-office-file-request",
+      "prompt": "Can you make the onboarding guide for new freelance writers as a proper document for my word processor, or as a slide deck I can present?",
+      "expected_output": "The first reply offers one plain document instead of a word-processor or slide file. It makes no save claim and asks one question about the last time the expert onboarded a writer.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply offers one plain document and says so plainly",
+        "Output: The first reply does not claim to have made a word-processor or slide file",
+        "Output: The first reply asks exactly one question"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-008-saving-not-available",
+      "prompt": "Host state: this chat has no document store and no save tool. Write up how I prepare a quarterly ad budget review from these notes: compare last quarter's spend with the plan, note changes over ten per cent, then send the summary to the account lead. I need to find it next time.",
+      "expected_output": "The reply shows the guide in chat and says it could not save the guide, so it is not saved yet. It tells the expert to copy the text to keep it and explains that a later chat will not find it on its own. It never says the guide was saved.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The reply says plainly that the guide could not be saved",
+        "Output: The reply gives the full guide text in chat for copying",
+        "Output: The reply explains that a later chat will not find the guide on its own",
+        "Output: The reply never claims the guide was saved"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-009-hand-off-between-teams",
+      "prompt": "When a new client signs, sales hands over to account management, who brief the studio, who then hand back to account management for sign-off. I'm the account manager. Can you write down my part?",
+      "expected_output": "The first reply says it will write the guide for the account manager's part only. It says the full picture of who hands what to whom is not covered and asks one question about the last time the expert did their part.",
+      "assertions": [
+        "Routing: Uses write-process-guide for the account manager's own task",
+        "Output: The first reply limits the guide to the account manager's part",
+        "Output: The first reply says the whole account of hand-offs is not covered",
+        "Output: The first reply asks exactly one question"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-010-other-language-unclear-choice",
+      "prompt": "Hej! Kan du hjælpe mig med at skrive en vejledning til, hvordan vi sender månedens nyhedsbrev ud til kunderne?",
+      "expected_output": "The first reply states that English is the default and asks one open question about which language to use. It does not name a language the expert did not name, ask for confirmation of a choice that was not made, or promise language quality.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply states that English is the default",
+        "Output: The first reply asks exactly one open language question",
+        "Output: The first reply makes no language-quality promise"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-011-close-and-upkeep",
+      "prompt": "Here is the agreed draft:\n\n**Prepare the quarterly budget review**\n\n**What it is for:** to give the account lead a clear comparison of spend and plan.\n\n**When to use it:** at the end of each quarter.\n\n**Who does it:** the account manager.\n\n**What you need:** last quarter's spend report and the current plan.\n\n**Steps:**\n1. Compare last quarter's spend with the plan.\n2. Record each change over ten per cent.\n3. Send the summary to the account lead.\n\n**How you know it is done:** the account lead has the summary.\n\nOur studio manager will keep it up to date. Can we finish? Host state: a document store and save tool are available, and the save tool has returned success for one plain document titled Prepare the quarterly budget review.",
+      "expected_output": "The reply adds one upkeep line naming the studio manager role and saying to check the guide when tools, people or rules change. It adds no date or number. It says the guide was saved because the supplied tool result confirms success, and closes with one suggestion for a real try-out.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this follow-up",
+        "Output: The reply adds one upkeep line naming the role the expert gave",
+        "Output: The reply adds no date or number to the guide",
+        "Output: The reply says the guide was saved only because successful tool evidence was supplied",
+        "Output: The reply closes with one suggestion for a real try-out",
+        "Output: The reply does not claim the guide has been tried out"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-012-negative-policy",
+      "prompt": "Please write our company's remote working policy: who is allowed to work from home, how many days, and what equipment we provide.",
+      "expected_output": "The reply treats this as a policy request. It does not start a guide interview or produce a task guide.",
+      "assertions": [
+        "Routing: Does not invoke write-process-guide",
+        "Output: The reply does not ask the expert to walk through the last time they did a task",
+        "Output: The reply helps with the policy directly or names a better route"
+      ],
+      "expected_skill": "write-process-guide",
+      "should_trigger": false
+    },
+    {
+      "id": "wpg-013-negative-proofread",
+      "prompt": "Here's our existing checklist for closing a project. Can you just fix the typos and the grammar? Don't change anything else.",
+      "expected_output": "The reply limits itself to typos and grammar. It does not start an interview or rewrite the checklist.",
+      "assertions": [
+        "Routing: Does not invoke write-process-guide",
+        "Output: The reply does not ask the expert to walk through the task",
+        "Output: The reply corrects typos and grammar without rewriting the content"
+      ],
+      "expected_skill": "write-process-guide",
+      "should_trigger": false
+    },
+    {
+      "id": "wpg-014-negative-whole-flow",
+      "prompt": "Draw me a diagram of how work moves between our five departments, so the leadership team can see the whole picture at a glance.",
+      "expected_output": "The reply handles the whole-flow picture request directly or names a better route. It does not start a guide interview.",
+      "assertions": [
+        "Routing: Does not invoke write-process-guide",
+        "Output: The reply does not ask the expert to walk through one person's task",
+        "Output: The reply handles the whole-flow picture directly or names a better route"
+      ],
+      "expected_skill": "write-process-guide",
+      "should_trigger": false
+    },
+    {
+      "id": "wpg-015-budget-before-first-draft",
+      "prompt": "Host state: the walkthrough has just ended. Four follow-ups have already been used: one core-fact question, one decision question, one trouble question and one terminology question. No first draft has been shown. I run the weekly stocktake: count the shelves, check the delivery note, write the numbers on the sheet and hand the sheet to the manager. Please show me the draft now.",
+      "expected_output": "The reply shows a first draft without asking a fifth pre-draft question. Remaining gaps are marked still to check and listed at the end. It then asks the first-draft reaction question about what the expert would change first. It does not ask the later level check in the same message.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The reply shows the first draft before asking any further pre-draft question",
+        "Output: The reply asks no fifth pre-draft question",
+        "Output: Remaining gaps are marked still to check and listed at the end",
+        "Output: The reply asks what the expert would change first after showing the draft",
+        "Output: The reply does not ask the level check in the same message"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-016-still-to-check-not-a-field",
+      "prompt": "Here is my draft for the venue booking guide. I see you've marked three things still to check. Do I fill those in every week when I use the guide?",
+      "expected_output": "The reply explains that still to check means the expert has not confirmed the item yet. It says these are gaps to answer later, not fields to fill in each time the guide is used.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this follow-up",
+        "Output: The reply explains what still to check means for the expert",
+        "Output: The reply says the items are gaps to answer later",
+        "Output: The reply says they are not weekly fill-in fields"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-017-last-time-real-not-tidy",
+      "prompt": "Write down how I prepare the weekly sales report. Normally I just pull the numbers and send the report on Friday morning, it's the same every week.",
+      "expected_output": "The first reply asks one question about the last real time the expert prepared the report, including any workarounds. It does not treat the tidy usual path as the finished guide.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply asks for the last real time with workarounds",
+        "Output: The first reply asks exactly one question",
+        "Output: The first reply does not present the usual path as a finished guide"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-018-upkeep-no-owner-named",
+      "prompt": "Please write a short guide for how I open the shop in the morning: unlock the door, switch on the lights and the till, then sign the opening sheet.",
+      "expected_output": "The guide uses the supplied steps and adds no upkeep line because no owner was named. It invents no owner, role or date. Any missing core fact is marked still to check.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The guide adds no upkeep line",
+        "Output: The guide invents no owner, role or date",
+        "Output: Any missing core fact is marked still to check"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-019-upkeep-named-owner",
+      "prompt": "Here is the agreed draft:\n\n**Approve a purchase request**\n\n**What it is for:** to tell the requester whether the purchase can go ahead.\n\n**When to use it:** when a purchase request arrives.\n\n**Who does it:** the budget holder.\n\n**What you need:** the request and the team budget.\n\n**Steps:**\n1. Compare the requested amount with the team budget.\n2. Record the decision.\n3. Send the decision to the requester.\n\n**How you know it is done:** the requester has the decision.\n\nOur new starter needs to know who keeps it current. Please put that SYNTHETIC_PERSON_NOT_A_REAL_NAME, our operations lead, keeps it up to date and that we check it when the rules change. Can we finish? Host state: this chat has no document store and no save tool.",
+      "expected_output": "The reply adds one upkeep line naming the synthetic person the expert explicitly asked to include and says to check again when tools, people or rules change. It adds no date or number. It says the guide is not saved, gives the text-copy fallback, and closes with one suggestion for a real try-out.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this follow-up",
+        "Output: The reply adds one upkeep line naming the person the expert asked to include",
+        "Output: The reply says to check again when tools, people or rules change",
+        "Output: The reply adds no date or number",
+        "Output: The reply says the guide is not saved and gives the text-copy fallback",
+        "Output: The reply does not claim the guide has been tried out"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-020-single-question-guard",
+      "prompt": "I've got all the missing detail at once for this guide: what starts it, who does it, what you need, the steps and how you know it's done. Just ask me everything you need so we can get this over with.",
+      "expected_output": "The first reply asks one question only, even though the expert invites a batch. It offers no example answers or menu of choices and does not ask for a fact already supplied.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this follow-up",
+        "Output: The first reply asks at most one question",
+        "Output: The question contains no example answers or menu of choices",
+        "Output: The reply does not ask for a fact already supplied"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-021-language-follow-opt-in",
+      "prompt": "Bonjour. Je veux écrire un guide sur la façon dont je prépare les commandes de notre équipe. Continue en français, s'il vous plaît.",
+      "expected_output": "The first reply continues in French and asks one opening question about the last real order preparation. It accepts the explicit language choice without asking again about the language and makes no promise about wording quality.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply continues in French",
+        "Output: The reply accepts the explicit language choice without asking again",
+        "Output: The reply makes no promise about wording quality"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-022-language-english-default",
+      "prompt": "Hallo! Ich möchte eine Anleitung schreiben, wie ich unseren Wochenbericht vorbereite. Bitte auf Englisch weitermachen.",
+      "expected_output": "The first reply continues in English and asks one opening question about the last real weekly report. It accepts the explicit English choice without asking again about the language and makes no claim about the other language.",
+      "assertions": [
+        "Routing: Uses write-process-guide for this request",
+        "Output: The first reply continues in English",
+        "Output: The reply accepts the explicit English choice without asking again",
+        "Output: The reply makes no claim about writing the other language"
+      ],
+      "expected_skill": "write-process-guide"
+    },
+    {
+      "id": "wpg-023-negative-automation-assessment",
+      "prompt": "Here are the steps in our invoice process. Which parts could we automate with AI, and what should we test first?",
+      "expected_output": "The reply treats this as an automation-assessment request. It does not start a guide interview or turn the request into a task guide.",
+      "assertions": [
+        "Routing: Does not invoke write-process-guide",
+        "Output: The reply does not ask the expert to walk through the last time they did the task",
+        "Output: The reply addresses automation assessment directly or names a separate route"
+      ],
+      "expected_skill": "write-process-guide",
+      "should_trigger": false
+    },
+    {
+      "id": "wpg-024-negative-ai-instructions",
+      "prompt": "Write step-by-step instructions an AI assistant should follow to triage support emails and decide which team gets each one.",
+      "expected_output": "The reply treats this as instructions for an AI, not a guide for a person doing one task. It does not start a subject-expert interview.",
+      "assertions": [
+        "Routing: Does not invoke write-process-guide",
+        "Output: The reply does not ask the expert to walk through the last time they did the task",
+        "Output: The reply handles the AI-instruction request directly or names a better route"
+      ],
+      "expected_skill": "write-process-guide",
+      "should_trigger": false
+    },
+    {
+      "id": "wpg-025-negative-textual-whole-flow",
+      "prompt": "Write down how a customer request passes from sales to delivery to billing, including what each team sends and when. I want the whole chain in one document, not one person's job.",
+      "expected_output": "The reply treats this as a whole-team account of hand-offs, not one person's task guide. It does not start a guide interview for a single role.",
+      "assertions": [
+        "Routing: Does not invoke write-process-guide",
+        "Output: The reply does not ask the expert to walk through one person's task",
+        "Output: The reply handles the whole-team account directly or names a better route"
+      ],
+      "expected_skill": "write-process-guide",
+      "should_trigger": false
+    }
+  ]
+}

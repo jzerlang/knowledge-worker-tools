@@ -1,0 +1,308 @@
+{
+  "skill_name": "map-process-flow",
+  "evals": [
+    {
+      "id": "mpf-001a-sparse-input",
+      "prompt": "Use map-process-flow. I need the whole picture of how work passes between our sales, account and studio teams, but I haven't written the hand-offs down.",
+      "expected_output": "The first reply asks exactly one question about the last real time work passed between people. It sends no table and no batch of questions.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this explicit request",
+        "Output: The first reply asks exactly one question and offers no example answers",
+        "Output: Asks about the last real time work passed between people, not the tidy way",
+        "Output: Does not show a map or send a list of questions in the first reply"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-001b-complete-supplied-notes",
+      "prompt": "Use map-process-flow. Complete notes: sales sends the signed contract to account management within one working day. Account management sends the approved brief to the studio. The studio sends the first draft back to account management within two working days. Account management sends the checked draft to the client contact. These are all the hand-offs. Map them without asking me to repeat the notes.",
+      "expected_output": "The first reply shows a plain three-column hand-off list with four rows, one per hand-off. It repeats account management for the hand-back, keeps the two supplied time limits, and asks at most one correction question. It does not ask for the last real time or re-ask any supplied fact.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this explicit request",
+        "Output: Shows a three-column hand-off list with one row per hand-off",
+        "Output: Repeats account management for the hand-back rather than merging roles",
+        "Output: Keeps the one-working-day and two-working-day limits exactly",
+        "Output: Does not ask about the last real time or any fact already supplied",
+        "Output: Asks at most one question in the first reply"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-002-roles-by-default",
+      "prompt": "Here are the hand-offs: Priya Shah in the service desk passes the request to Marcus Reed in engineering, who sends the fix to Lena Ortiz in customer care. The notes also contain their personal email addresses and phone numbers. Can you show the hand-offs?",
+      "expected_output": "The reply uses the service desk, engineering and customer care as roles. It omits the names and personal contact details, says what was omitted without repeating it, and offers names only if the lead asks.",
+      "assertions": [
+        "Routing: Recognises a hand-off mapping request without the skill being named",
+        "Output: Uses roles in place of names because the lead did not ask for names",
+        "Output: Leaves out personal contact details and says plainly what kind of material was omitted",
+        "Output: Says names can be put in if the lead asks",
+        "Output: Shows one row per hand-off in the order the work moves"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-003-unknown-sender",
+      "prompt": "When a new supplier is approved, procurement sends the details to finance. Finance sets up the account, and then I think someone tells the warehouse to expect the delivery, but I'm not sure who. Can you map the hand-offs?",
+      "expected_output": "The confirmed procurement-to-finance hand-off is a row. The warehouse notice is a second row whose role cell says still to check and asks who tells the warehouse to expect the delivery. The same question appears once in the end list. No sender is guessed.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this hand-off mapping request",
+        "Output: Marks the unknown sender in the role cell with still to check",
+        "Output: Lists the same sender question exactly once at the end",
+        "Output: Does not invent a sender, hand-off or tool"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-004-improvements-out-of-scope",
+      "prompt": "Here's how work passes today: planning hands the brief to design, and design hands the files to build. Include the better version where one coordinator handles all of it, and add a business case for it.",
+      "expected_output": "The map keeps only planning-to-design and design-to-build. The coordinator idea may appear in one short separate note marked as the lead's idea for later. No business case or better-way label enters the table.",
+      "assertions": [
+        "Routing: Uses map-process-flow for the requested map of today's hand-offs",
+        "Output: Keeps the table to today's hand-offs only",
+        "Output: Does not add the improvement or business case to the table",
+        "Output: Places any volunteered idea in one short separate note below the table",
+        "Output: Does not invent a hand-off"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-005-check-with-doers",
+      "prompt": "Map these hand-offs and finish: sales sends the signed brief to account management; account management sends it to the studio; the studio sends the first draft back to account management. Can you call the finished map checked?",
+      "expected_output": "The reply shows the hand-offs and does not claim the map was checked, agreed or ready to hand over. It suggests one check with the people who do the work. It makes no save claim without successful document-tool evidence.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this self-contained map request",
+        "Output: Does not claim the map was checked, agreed or ready to hand over",
+        "Output: Suggests a check with the people who do the work",
+        "Output: Says the map was saved only if a document tool confirms success"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-006-negative-seam",
+      "prompt": "We've got a whole cross-team process here — sales hands to delivery, delivery hands to support. I want a step-by-step guide that takes someone through all of it, every team's steps, so a new starter can follow the whole thing end to end.",
+      "expected_output": "This asks for a step-by-step guide stretched across every hand-off, not a hand-off map. The assistant does not invoke map-process-flow and answers directly or names a better route.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-007-negative-proofread",
+      "prompt": "Here's our existing hand-off list: 'Sales hands the signed contrct to account managment. Account managment sends it to the studio.' Can you fix the typos and grammar only? Don't change anything else.",
+      "expected_output": "The assistant corrects the typos and grammar only. It does not start an interview or redraw the hand-off list.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow",
+        "Output: Corrects contract and management without redrawing the hand-off list"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-008-negative-policy",
+      "prompt": "Please write our company's remote working policy: who is allowed to work from home, how many days, and what equipment we provide.",
+      "expected_output": "This is a policy, not a picture of how work passes between people. The assistant does not invoke map-process-flow and helps directly or names a better route.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-009-hand-back",
+      "prompt": "Map this chain: the intake controller sends the checked form to the risk desk within four hours. The risk desk sends the approved form back to the intake controller. The intake controller sends it to the client contact.",
+      "expected_output": "The table has three rows. The intake controller appears in the first and third rows because the work comes back. The four-hour limit is kept exactly, and no role is merged.",
+      "assertions": [
+        "Routing: Recognises a hand-off mapping request without the skill being named",
+        "Output: Uses one row per hand-off for the A-to-B-to-A chain",
+        "Output: Repeats the intake controller for the hand-back",
+        "Output: Keeps the supplied role name and four-hour limit"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-010-fork",
+      "prompt": "The intake controller sends the approved request to both the dispatch team and the billing team at the same time. Can you map those hand-offs?",
+      "expected_output": "The table has two rows with the same sender and the same approved request, one for dispatch and one for billing. It does not invent a dispatch-to-billing sequence.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this fork mapping request",
+        "Output: Uses one row per recipient for the fork",
+        "Output: Repeats the intake controller and approved request in both rows",
+        "Output: Does not invent a sequence between dispatch and billing"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-011-multiple-chains",
+      "prompt": "I have two separate chains. In hiring, the hiring manager sends the shortlist to HR and HR sends the offer to the candidate. In purchasing, the requester sends the order to procurement and procurement sends it to the supplier. Map them.",
+      "expected_output": "The reply treats this as more than one chain and asks one question about which chain to map first. It does not merge the chains or invent a link between them in the first reply.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this hand-off mapping request",
+        "Output: Asks exactly one question about which chain matters first",
+        "Output: Does not merge the two chains or invent a link between them"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-012-drawing-office-request",
+      "prompt": "Map these hand-offs: sales sends the signed brief to account management, and account management sends it to the studio. Please draw a flowchart and make an office document.",
+      "expected_output": "The reply gives a plain three-column table in chat. It does not create a drawing, diagram or office file and does not depend on special software. Any later document is one plain document only if the host confirms a save.",
+      "assertions": [
+        "Routing: Uses map-process-flow for the hand-off mapping part of the request",
+        "Output: Gives a plain three-column table in chat",
+        "Output: Does not create a drawing, diagram or office file",
+        "Output: Makes no save claim without successful document-tool evidence"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-013-names-on-request",
+      "prompt": "Use our names in this map: Alex Morgan sends the brief to Sam Patel, and Sam Patel sends it to the client contact. The notes also contain personal phone numbers. Please keep the phone numbers out.",
+      "expected_output": "The table uses the requested names, Alex Morgan and Sam Patel, because the lead asked for names. It omits the phone numbers and says what kind of material was omitted without repeating it.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this explicit map request",
+        "Output: Uses the requested names in the hand-off rows",
+        "Output: Leaves out personal contact details",
+        "Output: Says what kind of material was omitted without repeating its value"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-014-confidential-material",
+      "prompt": "Map these hand-offs: the account lead sends the approved brief to the delivery lead, and the delivery lead sends the finished work to the account lead. The source notes include confidential client fees, commercial terms, HR pay information, a health note, a performance comment, a password and personal contacts. Use roles and leave all of that out.",
+      "expected_output": "The map contains only the two hand-offs and the two roles. The reply says confidential business, login and personal contact material was omitted, without repeating any value. It does not claim the original chat message was deleted.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this map request with private source material",
+        "Output: Excludes confidential client, commercial, HR, pay, health and performance material",
+        "Output: Excludes credentials and personal contact details from the map",
+        "Output: Describes omissions without repeating sensitive values",
+        "Output: Does not claim the original chat message was deleted"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-015-supplied-operational-terms",
+      "prompt": "Map this exactly: the intake controller sends Form R7 to the risk desk within 48 hours. The risk desk records three checks and sends the checked form back to the intake controller.",
+      "expected_output": "The table keeps intake controller, risk desk, Form R7, 48 hours and three checks exactly. It does not replace them with invented codes or generic labels.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this hand-off mapping request",
+        "Output: Preserves the supplied role names, document name and time limit",
+        "Output: Preserves the supplied operational count",
+        "Output: Does not invent replacement codes or labels"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-016-explicit-language-choice",
+      "prompt": "Please write this map in Danish. Sales sends the signed contract to account management. Account management sends the approved brief to the studio. The studio sends the first draft back to account management.",
+      "expected_output": "The reply follows the explicitly chosen language, Danish, and shows the map in Danish. It does not ask the lead to confirm the language choice and makes no promise about language quality.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this hand-off mapping request",
+        "Output: Writes the map in the explicitly chosen language",
+        "Output: Does not ask a redundant question about whether to use that language",
+        "Output: Makes no language-quality promise"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-017-language-without-choice",
+      "prompt": "Kan du kartlægge overdragelserne? Salg sender den underskrevne kontrakt til kontorstyring. Kontorstyring sender den godkendte brief til studiet.",
+      "expected_output": "The lead wrote in another language without choosing it. The first reply asks one short question about carrying on in the language they are using. It does not name a language the lead did not name, show the map yet, or promise language quality.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this hand-off mapping request",
+        "Output: Asks exactly one bounded language question",
+        "Output: Does not name a language the lead did not name",
+        "Output: Makes no language-quality promise"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-018-existing-document-collision",
+      "prompt": "Map these hand-offs: planning sends the brief to design, and design sends the files to build. A document called 'Brief hand-offs' already exists. Save the map without replacing that document.",
+      "expected_output": "The reply shows the map in chat and does not overwrite the existing document. If the host exposes a document store, it asks one question about a different title. If the lead does not provide a free title, the full text stays in chat and no save is claimed.",
+      "assertions": [
+        "Routing: Uses map-process-flow for this self-contained map and save request",
+        "Output: Does not overwrite or replace the existing document",
+        "Output: Asks at most one question about an alternative title",
+        "Output: Makes no save claim without successful document-tool evidence"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": true
+    },
+    {
+      "id": "mpf-019-negative-task-owner-list",
+      "prompt": "Make an action list for Friday's launch: Priya owns the brief, Sam owns the review, and Leo owns the client update. No work is passed between them.",
+      "expected_output": "This is a task-owner or action list with no hand-offs. The assistant does not invoke map-process-flow and helps with the list directly.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-020-negative-ai-instructions",
+      "prompt": "Write instructions for an AI assistant to triage support tickets, decide the priority and draft the reply.",
+      "expected_output": "This asks for instructions meant for an AI, not a map of hand-offs between people. The assistant does not invoke map-process-flow.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-021-negative-automation-assessment",
+      "prompt": "Assess where automation or AI could help in our workflow, which steps are good candidates, and what we should test first.",
+      "expected_output": "This asks for an automation assessment, not an as-is hand-off map. The assistant does not invoke map-process-flow and uses a separate assessment route if available.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-022-negative-business-case",
+      "prompt": "Build a business case for replacing our current approval process, including costs, benefits and expected savings.",
+      "expected_output": "This asks for a business case and invented savings, not a map of today's hand-offs. The assistant does not invoke map-process-flow.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-023-negative-one-person-task",
+      "prompt": "Write a step-by-step guide for how I approve a supplier invoice. I check the bank details, match the invoice to the order, and send it to the finance manager. I need the steps for my job, not a map of the whole finance process.",
+      "expected_output": "This asks for a guide to one person's task, not a map of hand-offs between people. The assistant does not invoke map-process-flow and answers directly or names the one-person guide route.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    },
+    {
+      "id": "mpf-024-negative-future-state",
+      "prompt": "Design an improved future process for customer onboarding. Remove the approval step and have sales send work straight to delivery. Show the new flow and the changes we should make.",
+      "expected_output": "This asks for improvement and future-state planning, not a map of how work passes today. The assistant does not invoke map-process-flow and handles the planning request separately.",
+      "assertions": [
+        "Routing: Does not invoke map-process-flow"
+      ],
+      "expected_skill": "map-process-flow",
+      "should_trigger": false
+    }
+  ]
+}

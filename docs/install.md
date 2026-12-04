@@ -1,10 +1,12 @@
 # Install a skill
 
-Every route here installs the same thing: the `red-team-a-draft` folder. Where you put it depends on which tool you use.
-
-If your tool can fetch a web page, you do not need to install anything. Use the [one-link method](../README.md#install-it-without-downloading-anything) instead.
+Every route on this page installs one of the three skills in this repository: `red-team-a-draft`, `map-process-flow` or `write-process-guide`. Pick the skill you want first, then follow the route for the tool you use. Where you put it depends on the tool.
 
 Use only an account your organisation has approved. Don't paste client or confidential material into a tool it hasn't approved.
+
+## Try it without installing
+
+If your AI tool can fetch a web page, you do not need to download anything. Each skill has a single-file build, so you paste one link into a new chat and add what the skill asks for. The links are in the [root README](../README.md#install-one-without-downloading-anything).
 
 ## Step 1: Get the skill folder
 
@@ -12,15 +14,15 @@ Use only an account your organisation has approved. Don't paste client or confid
 2. Select Download ZIP.
 3. Unzip the file you downloaded.
 4. Open the unzipped folder, then the `skills` folder.
-5. Find the skill folder you want, for example `red-team-a-draft`.
+5. Find the skill folder you want. There are three: `red-team-a-draft`, `map-process-flow` and `write-process-guide`.
 
 The folder name must match the `name` written at the top of its SKILL.md. If it doesn't, the skill may not load. A skill is a folder with a SKILL.md file at its root. It may also hold `references` and `assets` folders.
 
 ## Step 2: Make the ZIP for upload
 
-A skill with one file, SKILL.md, can go up on its own. `red-team-a-draft` has several files, so use a ZIP.
+A skill with one file, SKILL.md, can go up on its own. Each of the three skills here has several files, so use a ZIP.
 
-1. Open the skill folder, for example `red-team-a-draft`.
+1. Open the skill folder you picked in step 1.
 2. Select everything inside it.
 3. Right-click the selection and compress it into a ZIP file.
 4. Open the ZIP and check that SKILL.md sits at the top, not inside another folder.
@@ -72,7 +74,7 @@ To build a skill in the chat instead:
 This puts the skill in your own OneDrive. It is for your own use only.
 
 1. In the app, go to Settings, then Manage plugins & skills, then Custom skills, then Create OneDrive folder. This makes a Skills folder in your personal OneDrive.
-2. Put the skill folder inside it. For example: Skills/red-team-a-draft/SKILL.md.
+2. Put the skill folder inside it. For example: Skills/map-process-flow/SKILL.md.
 3. Refresh in the app. Do this after every time you add or change a skill.
 4. Choose the skill with + then Choose skills, or type @ and the skill name.
 
@@ -101,7 +103,7 @@ This makes a new skill in Excel. It doesn't install the ZIP from step 2. Excel s
 
 1. Open your OneDrive.
 2. Open the Documents folder, then the Cowork folder, then the skills folder.
-3. Put the skill folder inside it. For example: Documents/Cowork/skills/red-team-a-draft/SKILL.md.
+3. Put the skill folder inside it. For example: Documents/Cowork/skills/write-process-guide/SKILL.md.
 
 Microsoft's own pages don't give this folder path. This location comes from a community source.
 
@@ -114,6 +116,6 @@ Skills in your OneDrive Skills folder are yours alone. To share one, ask your ad
 
 ## Check it worked
 
-The skill shows in the @ list or the skills picker. Then follow the quick start in the [skill's README](../skills/red-team-a-draft/README.md).
+The skill shows in the @ list or the skills picker. Then follow the quick start in the README for the skill you installed: [red-team-a-draft](../skills/red-team-a-draft/README.md), [map-process-flow](../skills/map-process-flow/README.md) or [write-process-guide](../skills/write-process-guide/README.md).
 
 Menu names come from Microsoft's and Anthropic's help pages and change often. Your organisation's Microsoft account (its tenant) may show them differently.

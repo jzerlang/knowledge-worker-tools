@@ -34,7 +34,7 @@ Draft:
 [paste your draft here]
 ```
 
-The file is generated from this folder by `scripts/build_single_file.py`, and a test checks it has not drifted. The skill behaves the same either way.
+The file is generated from this folder by the repository build script, and a test checks it has not drifted. The skill behaves the same either way.
 
 ## Before and after
 

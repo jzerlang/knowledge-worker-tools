@@ -1,13 +1,11 @@
 # scripts/
 
-This folder holds one build script and no runtime harness. `red-team-a-draft` is a
+This folder holds no code. `red-team-a-draft` is a
 channel-agnostic review method whose output is a self-contained Markdown file
 (`SKILL.md` and `references/` own the method and its eight-slot output contract).
 There is no script here for an agent to run as part of a review.
 
-## build_single_file.py
-
-This script builds `dist/red-team-a-draft.md`, the single-file version of the skill.
+## The single-file build
 
 The skill ships as a folder: `SKILL.md` plus three files in `references/`. That
 is the right shape for someone who installs the skill. It is the wrong shape
@@ -15,21 +13,25 @@ for someone who pastes a URL into a chat window and asks an AI tool to fetch it,
 because a fetch of `SKILL.md` alone leaves the reference links dangling and the
 review runs without the canonical method.
 
+The build script lives at `skills/tools/build_single_file.py`, because it builds
+every skill in the repository, not just this one. It writes
+`dist/red-team-a-draft.md`, the single-file version of this skill.
+
 The build inlines the canonical method, the working card and the reference index
 into one file, and rewrites the links that pointed at them. The skill's
 behaviour does not change: the eight-slot contract, the eight method steps, the
 hard stops and the three evidence labels are carried across verbatim. Only the
 packaging changes.
 
-Run it from the skill folder:
+Run it from the repository root:
 
 ```
-python3 scripts/build_single_file.py
+python3 skills/tools/build_single_file.py
 ```
 
-It needs Python 3 and no internet. `tests/test_single_file.py` regenerates the
+It needs Python 3 and no internet. The shared build test at
+`skills/tools/test_single_file.py` regenerates the
 file and fails if it differs, so the build and the sources cannot drift apart.
-
 ## Where determinism evidence comes from
 
 Determinism was checked during development, using a repeated-run protocol that

@@ -12,7 +12,7 @@ metadata:
 > **Not for:** writing memory records or proposing memory cleanups.
 > **Not for:** building, installing, publishing or promoting the artefact, evaluating another repo's skills, or any live-system action.
 
-> **Grounding status (read first).** The method and its eight-slot output contract are in the canonical method file, the canonical method below. It was tested during development against two known failure modes: one where the two closing sections were left out, and one where labels supplied in the prompt were copied instead of re-derived. Both were fixed. This is **released skill v0.1.5**. It is portable and self-contained, with no router, config or memory-system write. It has not been run in real use, so do not claim it has. State what is verified and what is `unknown`, cite the source, and never infer from silence. the working card below is the working card for emitting and checking a verdict.
+> **Grounding status (read first).** The method and its eight-slot output contract are in the canonical method file, the canonical method section below. It was tested during development against two known failure modes: one where the two closing sections were left out, and one where labels supplied in the prompt were copied instead of re-derived. Both were fixed. This is **released skill v0.1.5**. It is portable and self-contained, with no router, config or memory-system write. It has not been run in real use, so do not claim it has. State what is verified and what is `unknown`, cite the source, and never infer from silence. the contract and hard stops section below is the working card for emitting and checking a verdict.
 
 ---
 
@@ -70,7 +70,7 @@ This review is a **fresh-context Critic pass**, separated from the Builder:
 
 ### Deterministic structural backing (R13)
 
-An external, offline checker may back the negative rules structurally: verify that all eight headings are present and in order, and flag the two forbidden literal terms ("pivot opportunity", "integration test" applied to a static review). The justification is the contract being **"a required shape"** (`references/CANONICAL_METHOD.md:32`) — **not** the unverified negation-causation claim, which is `unknown` and must not be cited. A string check cannot detect semantic softening done without the forbidden words; claim no such detection. This skill does not author scripts: the checker and its offline-test instructions belong to the harness described at the scripts note in the skill package and the package tests in the skill package; see the working card below. [R13]
+An external, offline checker may back the negative rules structurally: verify that all eight headings are present and in order, and flag the two forbidden literal terms ("pivot opportunity", "integration test" applied to a static review). The justification is the contract being **"a required shape"** (`references/CANONICAL_METHOD.md:32`) — **not** the unverified negation-causation claim, which is `unknown` and must not be cited. A string check cannot detect semantic softening done without the forbidden words; claim no such detection. This skill does not author scripts: the checker and its offline-test instructions belong to the harness described at the package files in the skill folder and the package files in the skill folder; see the contract and hard stops section below. [R13]
 
 ### Blast radius, done-means and independent check (R5/R6/R8)
 
@@ -81,7 +81,7 @@ An external, offline checker may back the negative rules structurally: verify th
 
 ## Workflow — the eight method steps
 
-Follow the promoted method in order (the canonical method below, `references/CANONICAL_METHOD.md:17-28`):
+Follow the promoted method in order (the canonical method section below, `references/CANONICAL_METHOD.md:17-28`):
 
 1. **Evidence discipline.** Label every claim `verified` / `recommendation` / `unknown`; say plainly that this is a static artefact review, not a live system.
 2. **List load-bearing assumptions.** Only assumptions whose failure would change the artefact's shape — wording-only changes do not qualify.
@@ -105,7 +105,7 @@ Write one self-contained Markdown file. Emit these sections **in this order, all
 7. `## What could not be assessed` — what the supplied evidence cannot settle; keep `unknown` here. *(required slot)*
 8. `## Bottom line` — the single highest-priority item to settle before anyone builds. *(R11 decision lands here.)*
 
-Then a short handoff: files changed, checks run, what could not be verified, top attacks, decisions made. Distil the evidence; do not reproduce sources wholesale. Keep the verdict reproducible by another model from the same inputs. Work card: the working card below.
+Then a short handoff: files changed, checks run, what could not be verified, top attacks, decisions made. Distil the evidence; do not reproduce sources wholesale. Keep the verdict reproducible by another model from the same inputs. Work card: the contract and hard stops section below.
 
 ## Hard stops
 
@@ -115,13 +115,13 @@ In addition, default-deny irreversible actions and declare the blast radius in p
 
 ## Reference files
 
-In this build the three reference files are inlined below as sections: the canonical method, the working card and the reference index. When the skill is installed as a folder, they are separate files and this section lists them.
+In this build the reference files are inlined below as sections. When the skill is installed as a folder, they are separate files and this section lists them.
 
 ---
 
-<!-- INLINED: Canonical method (references/CANONICAL_METHOD.md) -->
+<!-- INLINED: canonical method (references/CANONICAL_METHOD.md) -->
 
-## Canonical method
+## canonical method
 
 
 A reusable method for reviewing a draft skill, plan, research note or decision **before anyone builds on it**. This is an engine-level method: any harness or model can run it. Packaging — a slash command, a skill, an agent role — is a channel decision and is deliberately not part of this method.
@@ -204,12 +204,12 @@ First run: an earlier red-team review of a draft plan (2026-11-18, seven ranked 
 
 ---
 
-<!-- INLINED: Working card (references/CONTRACT_AND_HARD_STOPS.md) -->
+<!-- INLINED: contract and hard stops (references/CONTRACT_AND_HARD_STOPS.md) -->
 
-## Working card
+## contract and hard stops
 
 
-Derived from the canonical method below, the canonical method bundled in this folder. Where this card and the canonical file appear to differ, the canonical file wins. The authoritative wording of the contract is at method lines 30–43 and the hard stops at line 75.
+Derived from the canonical method section below, the canonical method bundled in this folder. Where this card and the canonical file appear to differ, the canonical file wins. The authoritative wording of the contract is at method lines 30–43 and the hard stops at line 75.
 
 ### The eight-slot output contract
 
@@ -264,9 +264,9 @@ The method's Inputs put three things in the caller's hands (`CANONICAL_METHOD.md
 
 ---
 
-<!-- INLINED: Reference index (references/README.md) -->
+<!-- INLINED: readme (references/README.md) -->
 
-## Reference index
+## readme
 
 
 `references/` holds knowledge the agent reads **on demand**, not instructions it follows unconditionally. the skill instructions above stays short and links here for detail. This folder contains only the canonical method and a working card derived from it; it does not add a second source of truth or a second output contract.
@@ -275,8 +275,8 @@ The method's Inputs put three things in the caller's hands (`CANONICAL_METHOD.md
 
 | File | Load it when | What it gives you |
 | --- | --- | --- |
-| the canonical method below | First, whenever a review is about to run — and any time a method step, the worked example or the contract wording is in question. | The full promoted method: inputs, eight method steps, eight-slot output contract, hard stops, worked example, provenance. This is the canonical file; the working card derives from it. |
-| the working card below | When emitting the verdict, checking one for completeness, or resolving a format conflict (e.g. a flat PASS-or-violations template). | The eight slots in order, both required tail slots, the `R11-CONTRACT` resolution, the hard stops verbatim, and the caller-precondition / blast-radius / structural-backing notes. |
+| the canonical method section below | First, whenever a review is about to run — and any time a method step, the worked example or the contract wording is in question. | The full promoted method: inputs, eight method steps, eight-slot output contract, hard stops, worked example, provenance. This is the canonical file; the working card derives from it. |
+| the contract and hard stops section below | When emitting the verdict, checking one for completeness, or resolving a format conflict (e.g. a flat PASS-or-violations template). | The eight slots in order, both required tail slots, the `R11-CONTRACT` resolution, the hard stops verbatim, and the caller-precondition / blast-radius / structural-backing notes. |
 
 ### What belongs here
 
@@ -288,4 +288,4 @@ The method's Inputs put three things in the caller's hands (`CANONICAL_METHOD.md
 - Executable code — that is `scripts/`.
 - Tests or eval cases — those are `tests/` and `evals/`.
 - Ad-hoc session notes, gate verdicts or research corpus material — those are not shipped with this skill.
-- A second copy of the contract that could drift: the working card below is a card derived from the canonical method below, not an independent authority.
+- A second copy of the contract that could drift: the contract and hard stops section below is a card derived from the canonical method section below, not an independent authority.

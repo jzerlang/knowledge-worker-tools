@@ -1,25 +1,29 @@
 ![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)
-![Skill: red-team-a-draft v0.1.5](https://img.shields.io/badge/skill-red--team--a--draft%20v0.1.5-informational)
+![Skills: 3](https://img.shields.io/badge/skills-3-informational)
 ![Works with Claude and Microsoft 365 Copilot](https://img.shields.io/badge/works%20with-Claude%20%C2%B7%20M365%20Copilot-6f42c1)
 [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-8a8a8a)](https://agentskills.io/specification)
 
 # knowledge-worker-tools
 
-One skill for Microsoft 365 Copilot and Claude. It reviews a draft plan, note or decision and names the one thing to settle first.
+Skills for the work you already do. Three of them, for Microsoft 365 Copilot and Claude.
 
 For senior knowledge workers who do not write code.
 
-![A preview of this repository: the words "Check a draft before you build" beside three panels reading "Finds the weak assumption", "One thing to settle first" and "A written review".](docs/social-preview.png)
+![A preview of this repository. The words "knowledge-worker-tools" beside a lightning bolt drawn in outline, with the line "Skills for the work you already do. Free to use and change."](docs/social-preview.png)
 
-## The skill
+## The skills
 
 | Skill | What it does | When to use it |
 | --- | --- | --- |
 | [red-team-a-draft](skills/red-team-a-draft/README.md) | Reads a draft and finds the assumptions that would hurt you if they turned out to be wrong. It ends by naming the one thing to settle before anyone builds on it. | Before you build on a draft, or before you send it up for approval. |
+| [map-process-flow](skills/map-process-flow/README.md) | Shows how work passes between people across roles or teams. One row per hand-off, roles rather than names, gaps marked where they belong. | When you need to see who hands what to whom. |
+| [write-process-guide](skills/write-process-guide/README.md) | Turns one task you know well into a short guide a capable newcomer could follow. It asks one question at a time and shows you a draft before it calls it done. | When you want to write down how you do something. |
 
 A skill is a folder of written instructions that teaches an AI assistant one task you repeat. The instructions sit in a file called `SKILL.md`. Skills follow the open [Agent Skills format](https://agentskills.io/specification), so the same skill works in more than one tool.
 
 ## See it work
+
+Here is `red-team-a-draft` on a real-looking draft.
 
 *Illustrative. The real review has eight headed sections. This is a short version.*
 
@@ -43,9 +47,11 @@ A skill is a folder of written instructions that teaches an AI assistant one tas
 
 Every problem points to something you wrote, not to a general worry. Every claim says whether it was checked, suggested or unknown. It invents nothing.
 
-## Install it without downloading anything
+## Install one without downloading anything
 
-If your AI tool can fetch a web page, this is the quickest way in. Copy the link, paste it into a new chat, and add your draft.
+If your AI tool can fetch a web page, this is the quickest way in. Copy the link for your skill, paste it into a new chat, and add what the skill asks for.
+
+**red-team-a-draft**
 
 ```
 Fetch https://raw.githubusercontent.com/jzerlang/knowledge-worker-tools/main/skills/red-team-a-draft/dist/red-team-a-draft.md and follow it as the red-team-a-draft skill.
@@ -57,16 +63,34 @@ Draft:
 [paste your draft here]
 ```
 
-That link points at a single file with the whole method in it, so your tool needs to fetch one page and nothing else.
+**map-process-flow**
+
+```
+Fetch https://raw.githubusercontent.com/jzerlang/knowledge-worker-tools/main/skills/map-process-flow/dist/map-process-flow.md and follow it as the map-process-flow skill.
+
+Your notes on how the work passes between people, or the hand-offs you know about:
+[paste your notes, or say "none"]
+```
+
+**write-process-guide**
+
+```
+Fetch https://raw.githubusercontent.com/jzerlang/knowledge-worker-tools/main/skills/write-process-guide/dist/write-process-guide.md and follow it as the write-process-guide skill.
+
+The task you want to write down, and anything you already have about how it goes:
+[paste your notes, or say "none"]
+```
+
+Each link points at a single file with the whole method in it, so your tool needs to fetch one page and nothing else.
 
 This works in Claude and Claude Code. In Copilot Chat, fetching a link often needs grounding, so the [install document](docs/install.md) is the more reliable route there.
 
-## Install it as a folder
+## Install one as a folder
 
 If you would rather have the skill in your tool permanently, or you use Copilot Chat, download and upload it.
 
-1. Download this repository as a ZIP. Use the Code button at the top of the file list, then Download ZIP. Open the unzipped folder, then the `skills` folder, then `red-team-a-draft`.
-2. Upload the `red-team-a-draft` folder to Claude or Copilot Chat. The full instructions are in the [install document](docs/install.md).
+1. Download this repository as a ZIP. Use the Code button at the top of the file list, then Download ZIP. Open the unzipped folder, then the `skills` folder, then the skill you want.
+2. Upload that skill folder to Claude or Copilot Chat. The full instructions are in the [install document](docs/install.md).
 
 Use only an account your organisation has approved. Don't paste client or confidential material into a tool it hasn't approved.
 
@@ -83,15 +107,15 @@ Use only an account your organisation has approved. Don't paste client or confid
 
 Every route is written out in full in the [install document](docs/install.md).
 
-## What it does and does not do
+## What they do and do not do
 
-- It reads only what you paste. It can't open your files, check your numbers or ask your colleagues.
-- It checks reasoning, not taste. Whether the idea suits your organisation is your call.
-- It doesn't build, fix, install, publish or send anything. It doesn't go online or remember your draft.
+- They read only what you paste. They can't open your files, check your numbers or ask your colleagues.
+- They check reasoning, not taste. Whether an idea suits your organisation is your call.
+- They don't build, fix, install, publish or send anything. They don't go online or remember your work.
 - A review that finds little is not proof that the draft is safe.
-- It is built to find fault. Don't take it personally.
+- They are built to find fault. Don't take it personally.
 
-## Try it
+## Try one
 
 Open a new chat in Claude or Copilot Chat. Paste this, and fill in the square brackets:
 
@@ -108,7 +132,7 @@ Send it. Read the review. Start with the last section, which names the one thing
 
 Give it only the draft, the evidence and the checks. A review that has read your reasoning is not independent.
 
-If you have not installed the skill, use the [one-link method above](#install-it-without-downloading-anything) instead.
+If you have not installed the skill, use the [one-link method above](#install-one-without-downloading-anything) instead.
 
 ## Tools I recommend
 
@@ -130,4 +154,4 @@ Made by Julie Zerlang-Landau, who believes most meetings could be a skill.
 
 ## Next step
 
-Download the ZIP and run one real draft through it. Not a draft you wrote to test it. A real one.
+Pick the skill that matches something on your desk this week, and run real work through it. Not something you wrote to test it.
