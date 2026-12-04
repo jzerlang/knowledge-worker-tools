@@ -20,6 +20,22 @@ A skill is a folder of written instructions that teaches an AI assistant one tas
 
 3. Send it. Read the review. Start with the last section, which names the one thing to settle first.
 
+## Try it without installing
+
+There is a single-file version of this skill, with the whole method in it. If your AI tool can fetch a web page, this is the quickest way in. Paste this into a new chat and add your draft.
+
+```
+Fetch https://raw.githubusercontent.com/jzerlang/knowledge-worker-tools/main/skills/red-team-a-draft/dist/red-team-a-draft.md and follow it as the red-team-a-draft skill.
+
+Checks it must pass before anyone uses it: [for example, my director agrees and legal approves]
+Evidence it relies on: [paste your sources, or write "none"]
+AI tool that helped write it: [name, or "unknown"]
+Draft:
+[paste your draft here]
+```
+
+The file is generated from this folder by `scripts/build_single_file.py`, and a test checks it has not drifted. The skill behaves the same either way.
+
 ## Before and after
 
 *Illustrative, not a real review. The real review has eight headed sections. This is a short version.*

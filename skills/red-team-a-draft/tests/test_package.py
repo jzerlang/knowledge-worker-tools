@@ -117,6 +117,11 @@ class SkillPackageTests(unittest.TestCase):
     def test_relative_markdown_links_resolve_inside_the_skill(self):
         link = re.compile(r"\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)")
         for md in ROOT.rglob("*.md"):
+            # dist/ holds the generated single-file build. It rewrites the
+            # links in the files it inlines, so it is checked by
+            # tests/test_single_file.py instead of by this check.
+            if md.parent.name == "dist":
+                continue
             for target in link.findall(md.read_text(encoding="utf-8")):
                 if re.match(r"[a-z][a-z0-9+.-]*:", target):
                     continue

@@ -1,9 +1,34 @@
-# scripts/ — no executable harness in this folder
+# scripts/
 
-This folder is intentionally empty of executable code. `red-team-a-draft` is a
+This folder holds one build script and no runtime harness. `red-team-a-draft` is a
 channel-agnostic review method whose output is a self-contained Markdown file
 (`SKILL.md` and `references/` own the method and its eight-slot output contract).
-There is nothing here for an agent to run as part of the skill.
+There is no script here for an agent to run as part of a review.
+
+## build_single_file.py
+
+This script builds `dist/red-team-a-draft.md`, the single-file version of the skill.
+
+The skill ships as a folder: `SKILL.md` plus three files in `references/`. That
+is the right shape for someone who installs the skill. It is the wrong shape
+for someone who pastes a URL into a chat window and asks an AI tool to fetch it,
+because a fetch of `SKILL.md` alone leaves the reference links dangling and the
+review runs without the canonical method.
+
+The build inlines the canonical method, the working card and the reference index
+into one file, and rewrites the links that pointed at them. The skill's
+behaviour does not change: the eight-slot contract, the eight method steps, the
+hard stops and the three evidence labels are carried across verbatim. Only the
+packaging changes.
+
+Run it from the skill folder:
+
+```
+python3 scripts/build_single_file.py
+```
+
+It needs Python 3 and no internet. `tests/test_single_file.py` regenerates the
+file and fails if it differs, so the build and the sources cannot drift apart.
 
 ## Where determinism evidence comes from
 
@@ -31,7 +56,7 @@ a self-report for a measured signal.
 
 ## Offline checks that DO ship with the package
 
-Structure checks live in `tests/test_package.py` and run with
+Structure checks live in `tests/` and run with
 `python3 -m unittest discover -s tests`. They are pure offline operations:
 
 - frontmatter parses, the name matches the folder, the description is between
@@ -41,7 +66,9 @@ Structure checks live in `tests/test_package.py` and run with
   slots present and in order (the R13 deterministic backing — a check of the
   source contract, **not** a claim that any reviewer's output is correct, and no
   detection of semantic softening);
-- the eval file has seven well-formed cases, including a negative one.
+- the eval file has seven well-formed cases, including a negative one;
+- the single-file build matches what the build script produces, and carries the
+  contract, the hard stops, the method steps and the evidence labels.
 
 No external validator is invoked from these tests; they depend on nothing
 outside this folder.

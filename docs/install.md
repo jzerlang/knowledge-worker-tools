@@ -2,6 +2,8 @@
 
 Every route here installs the same thing: the `red-team-a-draft` folder. Where you put it depends on which tool you use.
 
+If your tool can fetch a web page, you do not need to install anything. Use the [one-link method](../README.md#install-it-without-downloading-anything) instead.
+
 Use only an account your organisation has approved. Don't paste client or confidential material into a tool it hasn't approved.
 
 ## Step 1: Get the skill folder

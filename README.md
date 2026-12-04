@@ -1,5 +1,5 @@
 ![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)
-![Skill: red-team-a-draft v0.1.4](https://img.shields.io/badge/skill-red--team--a--draft%20v0.1.4-informational)
+![Skill: red-team-a-draft v0.1.5](https://img.shields.io/badge/skill-red--team--a--draft%20v0.1.5-informational)
 ![Works with Claude and Microsoft 365 Copilot](https://img.shields.io/badge/works%20with-Claude%20%C2%B7%20M365%20Copilot-6f42c1)
 [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-8a8a8a)](https://agentskills.io/specification)
 
@@ -43,7 +43,27 @@ A skill is a folder of written instructions that teaches an AI assistant one tas
 
 Every problem points to something you wrote, not to a general worry. Every claim says whether it was checked, suggested or unknown. It invents nothing.
 
-## Install it in two steps
+## Install it without downloading anything
+
+If your AI tool can fetch a web page, this is the quickest way in. Copy the link, paste it into a new chat, and add your draft.
+
+```
+Fetch https://raw.githubusercontent.com/jzerlang/knowledge-worker-tools/main/skills/red-team-a-draft/dist/red-team-a-draft.md and follow it as the red-team-a-draft skill.
+
+Checks it must pass before anyone uses it: [for example, my director agrees and legal approves]
+Evidence it relies on: [paste your sources, or write "none"]
+AI tool that helped write it: [name, or "unknown"]
+Draft:
+[paste your draft here]
+```
+
+That link points at a single file with the whole method in it, so your tool needs to fetch one page and nothing else.
+
+This works in Claude and Claude Code. In Copilot Chat, fetching a link often needs grounding, so the [install document](docs/install.md) is the more reliable route there.
+
+## Install it as a folder
+
+If you would rather have the skill in your tool permanently, or you use Copilot Chat, download and upload it.
 
 1. Download this repository as a ZIP. Use the Code button at the top of the file list, then Download ZIP. Open the unzipped folder, then the `skills` folder, then `red-team-a-draft`.
 2. Upload the `red-team-a-draft` folder to Claude or Copilot Chat. The full instructions are in the [install document](docs/install.md).
@@ -87,6 +107,8 @@ Draft:
 Send it. Read the review. Start with the last section, which names the one thing to settle first.
 
 Give it only the draft, the evidence and the checks. A review that has read your reasoning is not independent.
+
+If you have not installed the skill, use the [one-link method above](#install-it-without-downloading-anything) instead.
 
 ## Tools I recommend
 

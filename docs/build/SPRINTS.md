@@ -30,6 +30,18 @@ Note: sprints S3 to S7 and S10 to S15 belong to the site repo and are tracked th
 | S16 | Final report | not started | Write the final report once S1 to S9 are done |
 | S17 | Public-facing restructure for a public launch | done | Five-lens review, root cut to five entries, install split into docs/install.md, preview image added, build scaffolding moved to docs/build/, skill docs de-jargonised to v0.1.4. Tests 6/6. See docs/build/sprints/S17-report.md. Julie to upload the preview image and set the About field |
 | S18 | Scrub the git history before going public | done | Squashed 15 commits into one clean commit, so the machine paths and the deleted contribution guide are no longer reachable. Force-pushed to origin/main. Backup bundle at /private/var/folders/.../kwtools-backup.bundle and the pre-scrub branch was deleted |
+| S19 | Single-file build so a skill can be used from one URL | done | `dist/red-team-a-draft.md` built by `scripts/build_single_file.py`, 12 new tests, 18/18 pass. Skill behaviour unchanged, v0.1.5. See docs/build/sprints/S19-report.md. Julie to push, check the raw URL and try the prompt |
+
+## S19 goal
+
+Let someone use the skill by copying one URL and asking their AI tool to fetch it. No download, no ZIP, no install.
+
+The skill is a folder, not a file. `SKILL.md` points at three files in `references/`, and the canonical method is the source of truth for how the review is put together. A prompt that fetches only `SKILL.md` gives a degraded skill with no method and no hard stops.
+
+So the sprint builds a single-file version: the method, the working card and the reference index inlined into one `SKILL.md`. It is generated from the source files by a script, and a test fails if the generated file drifts from them.
+
+Julie chose option B on 4 December 2026. The skill's behaviour must not change: the eight-slot contract, the eight method steps, the hard stops and the three evidence labels stay exactly as they are. This is packaging, not design.
+
 
 ## S17 goal
 

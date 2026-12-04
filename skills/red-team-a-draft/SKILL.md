@@ -2,8 +2,9 @@
 name: red-team-a-draft
 description: "Use when a draft skill, plan, research note or decision needs a source-backed adversarial review of its load-bearing assumptions before anyone builds on it, including after its own gates pass, with a portable verdict that travels between agents; not for writing memory records, proposing memory cleanups, building or publishing the artefact, or reviewing another repo's skills."
 license: "MIT"
+compatibility: "Works in any tool that reads a SKILL.md file. The single-file build at dist/red-team-a-draft.md is self-contained and needs only a tool that can fetch a URL."
 metadata:
-  version: "0.1.4"
+  version: "0.1.5"
   updated: "2026-12-04"
 ---
 
@@ -11,7 +12,7 @@ metadata:
 > **Not for:** writing memory records or proposing memory cleanups.
 > **Not for:** building, installing, publishing or promoting the artefact, evaluating another repo's skills, or any live-system action.
 
-> **Grounding status (read first).** The method and its eight-slot output contract are in the canonical method file [references/CANONICAL_METHOD.md](references/CANONICAL_METHOD.md). It was tested during development against two known failure modes: one where the two closing sections were left out, and one where labels supplied in the prompt were copied instead of re-derived. Both were fixed. This is **released skill v0.1.3**. It is portable and self-contained, with no router, config or memory-system write. It has not been run in real use, so do not claim it has. State what is verified and what is `unknown`, cite the source, and never infer from silence. The canonical method is bundled at [references/CANONICAL_METHOD.md](references/CANONICAL_METHOD.md); `references/CONTRACT_AND_HARD_STOPS.md` is the working card for emitting and checking a verdict.
+> **Grounding status (read first).** The method and its eight-slot output contract are in the canonical method file, [references/CANONICAL_METHOD.md](references/CANONICAL_METHOD.md). It was tested during development against two known failure modes: one where the two closing sections were left out, and one where labels supplied in the prompt were copied instead of re-derived. Both were fixed. This is **released skill v0.1.5**. It is portable and self-contained, with no router, config or memory-system write. It has not been run in real use, so do not claim it has. State what is verified and what is `unknown`, cite the source, and never infer from silence. `references/CONTRACT_AND_HARD_STOPS.md` is the working card for emitting and checking a verdict.
 
 ---
 
