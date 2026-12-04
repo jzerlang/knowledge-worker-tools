@@ -31,7 +31,8 @@ Note: sprints S3 to S7 and S10 to S15 belong to the site repo and are tracked th
 | S17 | Public-facing restructure for a public launch | done | Five-lens review, root cut to five entries, install split into docs/install.md, preview image added, build scaffolding moved to docs/build/, skill docs de-jargonised to v0.1.4. Tests 6/6. See docs/build/sprints/S17-report.md. Julie to upload the preview image and set the About field |
 | S18 | Scrub the git history before going public | done | Squashed 15 commits into one clean commit, so the machine paths and the deleted contribution guide are no longer reachable. Force-pushed to origin/main. Backup bundle at /private/var/folders/.../kwtools-backup.bundle and the pre-scrub branch was deleted |
 | S19 | Single-file build so a skill can be used from one URL | done | `dist/red-team-a-draft.md` built by `scripts/build_single_file.py`, 12 new tests, 18/18 pass. Skill behaviour unchanged, v0.1.5. See docs/build/sprints/S19-report.md. Julie to push, check the raw URL and try the prompt |
-| S20 | Add map-process-flow and write-process-guide | done | Two skills added and scrubbed of internal paths, one-link route for all three, social preview reworked to be general, shared build test at skills/tools/. Tests: map 36, guide 35, red-team 18, shared 32. See docs/build/sprints/S20-report.md. Julie to upload the preview image and set the About field |
+| S20 | Add map-process-flow and write-process-guide | done | Two skills added and scrubbed of internal paths, one-link route for all three, social preview reworked to be general, shared build test at skills/tools/. Tests: map 36, guide 35, red-team 6, shared 32. See docs/build/sprints/S20-report.md |
+| S21 | Make the repository public and set its metadata | done | Public. About description, five topics and the social preview image set. Issues tab switched off to match the no-issues decision. See the S21 goal below |
 
 ## S20 goal
 
@@ -45,11 +46,26 @@ The social preview image is reworked to be general: the repository name, one lin
 
 ### About field
 
-GitHub's About field holds one short description, a website and a topic. It is set in repo settings, not in a file, so Julie sets it by hand. The text for 4 December 2026:
+GitHub's About field holds one short description, a website and a topic. It is set in repo settings, not in a file. Set on 4 December 2026:
 
 - **Description:** `Open-source skills for the work you already do. Three for Microsoft 365 Copilot and Claude: check a draft, map a process, write a guide.`
-- **Topic:** `agent-skills`
-- **Website:** left empty until the series site is live.
+- **Topics:** `agent-skills`, `claude`, `copilot`, `knowledge-workers`, `skills`
+- **Website:** empty until the series site is live.
+- **Social preview:** set. The image is `docs/social-preview.png`, 1280x640.
+
+### Repository features
+
+The **Issues** tab is switched off, which matches the decision of 25 November 2026 that there are no issues and no contributions. No public file invites an issue or a contribution, so nothing in the repository points a reader to a tab that is not there. To switch it back on: `gh api --method PATCH repos/jzerlang/knowledge-worker-tools -F has_issues=true`.
+
+Wiki and Discussions are off. Projects is on, which needs no action.
+
+## S21 goal
+
+Make the repository public and set its metadata. Done on 4 December 2026.
+
+Julie made the repository public. The About description, the topics and the social preview image are in place. The Issues tab was switched off to match the standing decision that the repository takes no issues and no contributions.
+
+The content was checked before the repository went public: no employer name, no client names, no credentials, no internal URLs, no machine-local paths and no internal development vocabulary. The git history was squashed to one commit in S18, so the old paths and the deleted contribution guide are no longer reachable.
 
 
 ## S19 goal
