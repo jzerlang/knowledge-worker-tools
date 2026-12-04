@@ -59,6 +59,8 @@ The result for each skill:
 
 The last point needed the build script to strip path mentions from the inlined reference files as well as from `SKILL.md`. It now does.
 
+A second gap was found and closed. The script rewrote links to known package files, but a link to any other local file inside an inlined reference file survived the build, and would have been dead for a reader who fetched one URL. The script now rewrites every remaining link that has no web address and does not point inside the document. It was tested by planting such a link in a scratch copy: the build dropped it.
+
 Nothing about the skills' behaviour changed. No rule, heading, hard stop or output slot was touched.
 
 ## 5. The social preview image
@@ -86,7 +88,7 @@ GitHub sets the About field in repo settings, so it is not a file. The text is r
 
 - `python3 -I -m unittest discover -s skills/map-process-flow/tests`: 36 tests, all OK.
 - `python3 -I -m unittest discover -s skills/write-process-guide/tests`: 35 tests, all OK, 4 skipped.
-- `python3 -I -m unittest discover -s skills/red-team-a-draft/tests`: 18 tests, all OK.
+- `python3 -I -m unittest discover -s skills/red-team-a-draft/tests`: 6 tests, all OK.
 - `python3 -I -m unittest discover -s skills/tools -t .`: 32 tests, all OK. The shared build test.
 - `python3 skills/tools/build_single_file.py`: three skills built, all up to date.
 - The drift check was tested: changing a reference file in a scratch copy makes the shared test fail with a message telling the reader to rebuild and commit.

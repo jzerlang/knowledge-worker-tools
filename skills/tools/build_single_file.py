@@ -122,6 +122,22 @@ def inline_links(text: str, phrases: dict[str, str]) -> str:
             "the package files in the skill folder",
             text,
         )
+
+    # Any remaining link to a local file inside the package. Once the file is
+    # inlined, a link to another file is dead, so it becomes a phrase.
+    def replace_local_link(match):
+        target = match.group(2)
+        if re.match(r"[a-z][a-z0-9+.-]*:", target):
+            return match.group(0)          # an external link, which is fine
+        if target.startswith("#"):
+            return match.group(0)          # a link inside this document
+        return f"{match.group(1)}the package files in the skill folder"
+
+    text = re.sub(
+        r"(\[[^\]]*\]\()([^)#\s]+)(?:#[^)]*)?\)",
+        replace_local_link,
+        text,
+    )
     return text
 
 
